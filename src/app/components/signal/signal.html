@@ -1,0 +1,29 @@
+<div class="p-6 max-w-md mx-auto">
+  <div class="bg-white rounded-xl shadow-md overflow-hidden border border-gray-200">
+    <div class="p-6">
+      <h2 class="text-2xl font-bold text-gray-800 mb-4">Signal Demo</h2>
+
+      <div class="space-y-4">
+        <div>
+          <p class="text-sm font-medium text-gray-500">Counter Value</p>
+          <p class="text-4xl font-bold text-indigo-600">{{ counter() }}</p>
+        </div>
+
+        <div>
+          <p class="text-sm font-medium text-gray-500">Course Name</p>
+          <p class="text-lg font-semibold text-gray-700">{{ courseName() }}</p>
+        </div>
+        <div>
+          <p class="text-sm font-medium text-gray-500">Student</p>
+          <p class="text-lg font-semibold text-gray-700">
+            {{ student().name }}, {{ student().age }}
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-6 text-sm text-gray-500 border-t border-gray-100 pt-4">
+        ⏱️ Values update automatically after 2 seconds
+      </div>
+    </div>
+  </div>
+</div>

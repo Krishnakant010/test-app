@@ -6,7 +6,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './signal.html',
   styleUrl: './signal.css',
 })
-export class Signal {
+export class SignalComponent {
   // ========== OLD (plain properties) ==========
   // counter = 0;
   // courseName: string = 'Angular';

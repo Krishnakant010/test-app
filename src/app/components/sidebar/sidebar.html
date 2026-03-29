@@ -1,13 +1,74 @@
-<div class="h-screen w-64 bg-gray-900 text-white flex flex-col">
-  <div class="p-4 text-2xl font-bold border-b border-gray-700">My App</div>
+<div
+  class="h-screen w-64 bg-gradient-to-b from-gray-900 to-gray-800 text-white flex flex-col shadow-2xl rounded-r-2xl border-r border-gray-700/50"
+>
+  <!-- Header with logo and app name -->
+  <div class="p-5 text-2xl font-bold border-b border-gray-700/50 flex items-center gap-3">
+    <span class="text-2xl">✨</span>
+    <span
+      class="tracking-tight bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent"
+      >My App</span
+    >
+  </div>
 
-  <nav class="flex-1 p-4 space-y-2">
-    <a routerLink="/data-binding" class="block px-4 py-2 rounded hover:bg-gray-700">DataBinding</a>
-    <a routerLink="/signal" class="block px-4 py-2 rounded hover:bg-gray-700">Signal</a>
-    <a routerLink="" class="block px-4 py-2 rounded hover:bg-gray-700">Home</a>
+  <!-- Navigation links with icons and active state -->
+  <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto sidebar-scroll">
+    <a
+      routerLink="/data-binding"
+      routerLinkActive="bg-blue-600/20 text-blue-300 border-l-4 border-blue-500"
+      class="flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all duration-200 hover:bg-white/10 hover:translate-x-1 hover:shadow-md font-medium group"
+    >
+      <span class="text-xl">📊</span>
+      <span>DataBinding</span>
+    </a>
+    <a
+      routerLink="/signal"
+      routerLinkActive="bg-blue-600/20 text-blue-300 border-l-4 border-blue-500"
+      class="flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all duration-200 hover:bg-white/10 hover:translate-x-1 hover:shadow-md font-medium group"
+    >
+      <span class="text-xl">⚡</span>
+      <span>Signal</span>
+    </a>
+    <a
+      routerLink=""
+      routerLinkActive="bg-blue-600/20 text-blue-300 border-l-4 border-blue-500"
+      class="flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all duration-200 hover:bg-white/10 hover:translate-x-1 hover:shadow-md font-medium group"
+    >
+      <span class="text-xl">🏠</span>
+      <span>Home</span>
+    </a>
+    <a
+      routerLink="/controlflow"
+      routerLinkActive="bg-blue-600/20 text-blue-300 border-l-4 border-blue-500"
+      class="flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all duration-200 hover:bg-white/10 hover:translate-x-1 hover:shadow-md font-medium group"
+    >
+      <span class="text-xl">🏠</span>
+      <span>Control Flow</span>
+    </a>
   </nav>
 
-  <div class="p-4 border-t border-gray-700">
-    <button class="w-full bg-red-500 hover:bg-red-600 px-4 py-2 rounded">Logout</button>
+  <!-- Footer with profile and logout -->
+  <div class="p-4 border-t border-gray-700/50 space-y-4">
+    <!-- Optional user profile section (makes it richer) -->
+    <div class="flex items-center gap-3 px-2 py-2 rounded-xl bg-white/5">
+      <div
+        class="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-500 to-purple-500 flex items-center justify-center text-sm font-bold shadow-md"
+      >
+        U
+      </div>
+      <div class="flex-1">
+        <p class="text-sm font-medium">Alex Morgan</p>
+        <p class="text-xs text-gray-400">alex@example.com</p>
+      </div>
+      <i class="fas fa-chevron-down text-xs text-gray-400"></i>
+      <!-- optional icon, but we don't have FA; can remove -->
+    </div>
+
+    <!-- Logout button with gradient and hover effect -->
+    <button
+      class="w-full bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 rounded-xl px-4 py-2.5 flex items-center justify-center gap-2 font-semibold shadow-md transition-all duration-200 hover:shadow-lg hover:scale-[1.02] active:scale-95"
+    >
+      <span>🚪</span>
+      <span>Logout</span>
+    </button>
   </div>
 </div>

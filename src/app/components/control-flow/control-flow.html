@@ -1,0 +1,158 @@
+<div class="flex flex-col lg:flex-row gap-8 items-start justify-center p-6 min-h-screen bg-gray-50">
+  <!-- Left Column: Control Flow Form + Marks -->
+  <div class="flex-1 max-w-md mx-auto lg:mx-0">
+    <div class="bg-white rounded-2xl shadow-xl border border-gray-200 p-6">
+      <!-- Header -->
+      <div class="mb-6 text-center">
+        <h2 class="text-2xl font-bold text-gray-800">Control Flow</h2>
+        <p class="text-gray-500 mt-1">Works with reactive UI</p>
+      </div>
+
+      <!-- Textarea (Textbox) -->
+      <div class="mb-5">
+        <label class="block text-sm font-medium text-gray-700 mb-1">Textbox (Textarea)</label>
+        <textarea
+          rows="4"
+          placeholder="Write your message here..."
+          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition duration-200 resize-y"
+        ></textarea>
+      </div>
+
+      <!-- Single Checkbox -->
+      <div class="mb-5">
+        <div class="flex items-center">
+          <input
+            type="checkbox"
+            [(ngModel)]="isOfferAvailable"
+            id="acceptTerms"
+            class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 focus:ring-2"
+          />
+          <label for="acceptTerms" class="ml-2 text-sm text-gray-700"
+            >I agree to the terms and conditions</label
+          >
+        </div>
+      </div>
+      <p class="mb-5 text-sm text-gray-700">checkbox Value: {{ isOfferAvailable }}</p>
+
+      <!-- New control flow @if -->
+      @if (isOfferAvailable) {
+        <div class="mb-5">
+          <label class="block text-sm font-medium text-gray-700 mb-1">OfferCode</label>
+          <textarea
+            rows="4"
+            placeholder="Write your message here..."
+            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition duration-200 resize-y"
+          ></textarea>
+        </div>
+      }
+
+      <!--ng if is old and it has <ng-container wrapper so hence and typesafety also limited -->
+      <div class="mb-5" *ngIf="isOfferAvailable">
+        <label class="block text-sm font-medium text-gray-700 mb-1">this will be by NGIF</label>
+        <textarea
+          rows="4"
+          placeholder="Write your message here..."
+          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition duration-200 resize-y"
+        ></textarea>
+      </div>
+
+      <!-- Marks Input -->
+      <div class="mb-5">
+        <label class="block text-sm font-medium text-gray-700 mb-1">Marks of students</label>
+        <input
+          type="number"
+          [(ngModel)]="marksValue"
+          placeholder="Enter marks (0-100)"
+          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition duration-200"
+        />
+      </div>
+
+      <!-- Animated feedback based on marks -->
+      <div
+        class="mt-3 p-3 rounded-lg transition-all duration-300"
+        [class.bg-green-100]="marksValue >= 80"
+        [class.bg-yellow-100]="marksValue >= 50 && marksValue < 80"
+        [class.bg-red-100]="marksValue < 50 && marksValue > 0"
+        [class.bg-gray-100]="marksValue === 0"
+      >
+        @if (marksValue >= 80) {
+          <div class="flex items-center gap-2 animate-pulse">
+            <span class="text-2xl">🎉</span>
+            <span class="font-semibold text-green-700">Excellent! Outstanding performance!</span>
+          </div>
+        } @else if (marksValue >= 50) {
+          <div class="flex items-center gap-2 animate-bounce">
+            <span class="text-2xl">👍</span>
+            <span class="font-semibold text-yellow-700">Good! You passed.</span>
+          </div>
+        } @else if (marksValue > 0) {
+          <div class="flex items-center gap-2 animate-shake">
+            <span class="text-2xl">📚</span>
+            <span class="font-semibold text-red-700">Needs improvement. Keep practicing!</span>
+          </div>
+        } @else if (marksValue === 0) {
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">😐</span>
+            <span class="font-semibold text-gray-700">Marks are zero.</span>
+          </div>
+        } @else {
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">✏️</span>
+            <span class="text-gray-500">Enter marks to see feedback</span>
+          </div>
+        }
+      </div>
+
+      <!-- Submit Button -->
+      <button
+        class="w-full mt-5 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 rounded-lg transition duration-200 shadow-sm"
+      >
+        Submit
+      </button>
+    </div>
+  </div>
+
+  <!-- Middle Column: Traffic Signal -->
+  <div class="flex-1 flex flex-col items-center justify-center">
+    <div class="bg-gray-800 p-4 rounded-2xl shadow-lg">
+      <div class="flex flex-col gap-3">
+        <!-- Red light -->
+        @if (!isTrafficSignalGreen) {
+          <div class="w-12 h-12 rounded-full bg-red-500"></div>
+        } @else {
+          <div class="w-12 h-12 rounded-full bg-green-500"></div>
+        }
+      </div>
+    </div>
+    <button
+      (click)="toggleTrafficSignal()"
+      class="mt-6 px-4 py-2 bg-blue-600 text-white rounded-lg shadow-md"
+    >
+      Switch Light
+    </button>
+  </div>
+
+  <!-- Right Column: Products Area (static) -->
+  <div class="flex-1 max-w-md mx-auto lg:mx-0">
+    <div class="bg-white rounded-2xl shadow-xl border border-gray-200 p-6">
+      <h3 class="text-xl font-bold text-gray-800 mb-4">Products</h3>
+      <div class="space-y-3">
+        <!-- Static product list (no array, just HTML) -->
+        <!-- <div>
+            <p class="font-medium text-gray-800">Smartphone X</p>
+            <p class="text-sm text-gray-500">Latest model with advanced features</p>
+          </div> -->
+        @for (item of products; track $index) {
+          <div
+            class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition"
+          >
+            <span class="text-2xl">{{ item.icon }}</span>
+
+            <p class="font-medium text-gray-800">{{ item.name }}</p>
+            <p class="text-sm text-gray-500">{{ item.description }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,27 @@
+<div class="p-6 text-center">
+  <button (click)="toggle()" class="px-4 py-2 rounded-lg bg-blue-500 text-white mb-4">
+    Toggle State
+  </button>
+  <div
+    [class.bg-green-500]="isActive"
+    [class.bg-gray-300]="!isActive"
+    class="p-4 rounded-lg text-center"
+  >
+    Dynamic Box
+  </div>
+  <button (click)="toggleError()" class="px-4 py-2 bg-red-500 text-white rounded">
+    Toggle Error
+  </button>
+  <div
+    [ngClass]="{
+      'bg-green-500 text-white': isActive && !isError,
+      'bg-red-500 text-white': isError,
+      'bg-gray-300 text-black': !isActive && !isError,
+    }"
+    class="p-6 rounded-lg transition-all duration-300"
+  >
+    Dynamic Tailwind Box
+  </div>
+
+  <div [ngClass]="classColor" class="p-6 rounded-lg transition-all duration-300">This from ts</div>
+</div>
